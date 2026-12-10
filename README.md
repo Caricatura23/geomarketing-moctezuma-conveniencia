@@ -39,8 +39,8 @@ La demo muestra el caso **Moctezuma (`2 km`, corte `2026-12-09`)** en dos etapas
 
 | Recurso | Enlace | Qué demuestra |
 |---|---|---|
-| Portal / dashboard principal | [Ver portal](https://zona-rentable-demo.web.app/) | Lectura ejecutiva, cruce de fuentes, reseñas locales y criterios de decisión. |
-| Dashboard de zonas candidatas | [Ver dashboard](https://zona-rentable-demo.web.app/dashboard-zonas-candidatas.html) | Malla de `60` celdas (`500 m × 500 m`), movilidad y mapa OpenStreetMap. |
+| Portal / dashboard principal | [Ver portal](https://zona-rentable-demo.web.app/) | Lectura ejecutiva, score por ficha B2B (`máx. 80.8`), compuesto AGEB (`máx. 68.7`), reseñas y criterios de decisión. |
+| Dashboard de zonas candidatas | [Ver dashboard](https://zona-rentable-demo.web.app/dashboard-zonas-candidatas.html) | Malla de `60` celdas (`500 m × 500 m`), prioridad exploratoria por percentiles (`máx. 77.75` en `Celda 0,2`) y mapa OpenStreetMap. |
 | eBook de viabilidad comercial | [Abrir eBook PDF](https://zona-rentable-demo.web.app/pdf/ebook-viabilidad.pdf) | Síntesis visual de 8 páginas con movilidad horaria, `109` reseñas locales y Google Trends MX. |
 | Guía de decisión | [Abrir PDF](https://zona-rentable-demo.web.app/pdf/guia-de-decision.pdf) | Criterios de saturación relativa (`1.50× Alta`), distribución y límites del estudio. |
 
@@ -97,6 +97,7 @@ Zona Rentable no es un análisis único para Moctezuma: es un motor local que ej
 | Celdas de la malla (`500 m × 500 m`) | `60` totales (`52` con población publicable) |
 | Celdas con alta densidad y baja oferta del giro | `2` celdas (`~8,215` habitantes estimados en esas celdas) |
 | Saturación relativa frente a CDMX | `1.50×` (**Alta** — `1,772` hab/est vs. `2,739` ref. CDMX) |
+| Escalas de puntaje del estudio (no comparables entre sí) | `80.8` score ficha B2B (*Oxxo, Av. Emilio Carranza*) · `68.7` compuesto AGEB (`0901700010441`) · `77.75` prioridad exploratoria en cuadrícula (`Celda 0,2`) |
 | Población estimada a `2 km` | `177,162` habitantes |
 | Unidades DENUE a `2 km` | `10,342` |
 | Anclas OSM a `2 km` | `724` |
@@ -110,7 +111,7 @@ Zona Rentable no es un análisis único para Moctezuma: es un motor local que ej
 | `1,000 m` | `52,487` | `2,742` | `158` |
 | `2,000 m` | `177,162` | `10,342` | `724` |
 
-*Los radios son círculos de referencia, no áreas de influencia ni isócronas. La población se estima mediante prorrateo espacial desde AGEB y raster `100 m`; las anclas OSM y viajes SEDATU-BID son indicadores territoriales relativos, no mediciones directas de ventas o peatones únicos.*
+*Los radios son círculos de referencia, no áreas de influencia ni isócronas. La población se estima mediante prorrateo espacial desde AGEB y raster `100 m`; las anclas OSM y viajes SEDATU-BID son indicadores territoriales relativos, no mediciones directas de ventas o peatones únicos. Los distintos puntajes del Bloque 1 (`80.8` a nivel ficha comercial B2B, `68.7` compuesto AGEB y `77.75` en celda `500 m` por percentiles `40%` población / `35%` movilidad / `25%` menor oferta) miden unidades diferentes y no deben compararse como un mismo índice.*
 
 ---
 
