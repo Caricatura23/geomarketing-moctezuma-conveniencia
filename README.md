@@ -1,175 +1,125 @@
 # Zona Rentable
 
-Análisis territorial e hiperlocal para cualquier giro comercial en la CDMX  
-**Caso demostrativo:** tienda de conveniencia en Moctezuma, Venustiano Carranza (Bloque 1 corte `2026-12-09` · Bloque 2 con red vial OSM corte `2026-12-10`)
+**Inteligencia territorial e hiperlocal para decisiones comerciales e inmobiliarias en la CDMX**  
+*Caso demostrativo integral: tienda de conveniencia en Moctezuma, Venustiano Carranza*
 
 > [!IMPORTANT]
-> **Demos publicadas:** [Exploración Territorial 2 km](https://zona-rentable-demo.web.app/) · [Comparador Hiperlocal Multi-Sitio](https://zona-rentable-demo.web.app/comparador/) · [eBook Bloque 1 (PDF)](https://zona-rentable-demo.web.app/pdf/ebook-viabilidad.pdf) · [eBook Bloque 2 (PDF)](https://zona-rentable-demo.web.app/comparador/pdf/ebook-bloque2.pdf)  
-> **Qué ofrezco:** Un motor local de inteligencia territorial e hiperlocal para la CDMX capaz de diagnosticar zonas completas a `2 km`, comparar esquinas puntuales con modelo gravitacional de Huff y autocanibalización, y detectar qué negocios faltan vs. cuáles ya están saturados en una calle.  
-> **Estado:** **Bloque 1** (Exploración Territorial `2 km`) y **Bloque 2** (Comparador Hiperlocal Multi-Sitio + Vocación Multi-Giro `20` giros) actualizados, sincronizados y publicados.  
-> **Alcance de este repositorio:** Vitrina metodológica y portafolio comercial. No publica el código fuente completo del motor, bases crudas ni archivos con datos de contacto de terceros (`prospectos*`).
-
-## Índice
-
-- [Cómo leer este README](#cómo-leer-este-readme)
-- [Demo: qué puedes verificar](#demo-qué-puedes-verificar)
-- [Qué cubre el motor](#qué-cubre-el-motor)
-- [Bloque 1: Caso Moctezuma (2 km)](#bloque-1-caso-moctezuma-2-km)
-- [Bloque 2: Comparador hiperlocal y vocación multi-giro](#bloque-2-comparador-hiperlocal-y-vocación-multi-giro)
-- [Cómo funciona](#cómo-funciona)
-- [Estado y alcance](#estado-y-alcance)
+> **Demo publicada en Firebase Hosting:** [zona-rentable-demo.web.app](https://zona-rentable-demo.web.app/)  
+> **Qué ofrece:** Un motor local de análisis territorial, vial e hiperlocal para cualquier colonia y giro de la CDMX, estructurado en dos bloques complementarios para cubrir desde la exploración de toda una zona hasta la comparación esquina por esquina de locales reales.  
+> **Alcance de este repositorio:** Vitrina metodológica, entregables interactivos y reporte de resultados verificados. No incluye código fuente completo, algoritmos propietarios ni datos de contacto de terceros.
 
 ---
 
-## Cómo leer este README
+## Dos bloques, dos preguntas de negocio (sin solapamiento)
 
-- Si quieres ver la demo interactiva en vivo y los documentos ejecutivos listos para cliente, empieza por [Demo: qué puedes verificar](#demo-qué-puedes-verificar).
-- Si buscas evaluar cómo se analiza una colonia completa a `2 km` (flujo, demografía, reseñas y tendencias), revisa [Bloque 1: Caso Moctezuma (2 km)](#bloque-1-caso-moctezuma-2-km).
-- Si buscas comparar locales puntuales sobre la mesa o saber qué giros convienen más en una esquina específica, ve a [Bloque 2: Comparador hiperlocal y vocación multi-giro](#bloque-2-comparador-hiperlocal-y-vocación-multi-giro).
-
----
-
-## Demo: qué puedes verificar
-
-La demo presenta el caso **Moctezuma (`2 km`, corte `2026-12-09`)** en dos bloques complementarios: primero **exploración territorial de toda la zona** (Bloque 1) y después **evaluación puntual multi-sitio + vocación comercial por calle** (Bloque 2).
-
-### Bloque 1 · Exploración Territorial Amplia (`2 km`)
-*Para quien evalúa una colonia completa o busca dónde empezar a prospectar locales.*
-
-| Recurso | Enlace | Qué demuestra |
+| Enfoque | Bloque 1 · Exploración Territorial (2 km) | Bloque 2 · Comparador Hiperlocal (100 m) |
 |---|---|---|
-| Portal / dashboard principal | [Ver portal](https://zona-rentable-demo.web.app/) | Lectura territorial por AGEB (`máx. 68.7`), calificación de negocios existentes (`máx. 80.8`), radios y mapa interactivo. |
-| Explorador territorial (`60` celdas) | [Ver explorador](https://zona-rentable-demo.web.app/dashboard-zonas-candidatas.html) | Malla de `60` celdas (`500 m × 500 m`), prioridad exploratoria (`máx. 77.75` en `Celda 0,2`) y `2` zonas con baja oferta. |
-| eBook de viabilidad comercial (`8 págs.`) | [Abrir eBook PDF](https://zona-rentable-demo.web.app/pdf/ebook-viabilidad.pdf) | Síntesis visual ejecutiva con movilidad horaria, permanencia 3 años INEGI (`90.5%`), lectura vial OSM, `109` reseñas vecinas y Google Trends México. |
-| Guía de decisión (`3 págs.`) | [Abrir Guía PDF](https://zona-rentable-demo.web.app/pdf/guia-de-decision.pdf) | Lectura de saturación (`1.44× Equilibrio` en pin evaluado), ubicación en calle OSM, permanencia INEGI `2023–2026` y pasos de validación en campo. |
-| Informe territorial integral (PDF) | [Abrir Informe PDF](https://zona-rentable-demo.web.app/pdf/informe-territorial.pdf) | Anexo técnico completo por anillos, estructura demográfica, sectores DENUE y tablas AGEB. |
-
-### Bloque 2 · Comparador Hiperlocal y Vocación Multi-Giro (`7` locales + `1` sucursal propia)
-*Para quien ya tiene esquinas específicas para rentar o un inmueble comercial y quiere saber qué local gana y qué giros faltan en esa calle.*
-
-| Recurso | Enlace | Qué demuestra |
-|---|---|---|
-| Tablero Comparador Hiperlocal | [Abrir comparador](https://zona-rentable-demo.web.app/comparador/) | Mapa interactivo con red vial y corredores peatonales OSM, radios `250 / 560 m`, respaldo CDMX (`Top 22%`), permanencia 3 años (`91.6%` en #1), radar `6` pilares y matriz lado a lado. |
-| eBook Vocación y Potencial del Local (`6 págs.`) | [Abrir eBook Bloque 2 PDF](https://zona-rentable-demo.web.app/comparador/pdf/ebook-bloque2.pdf) | Dossier claro para inquilinos y corredores: viabilidad CDMX (`74.6/100`, `Alta viabilidad`), permanencia histórica INEGI `2023→2026`, cruce OSM y ecosistema de `20` giros vecinos. |
-| Reporte Comparador Hiperlocal | [Abrir reporte PDF](https://zona-rentable-demo.web.app/comparador/pdf/comparador-hiperlocal.pdf) | Ficha ejecutiva de `1` página con demanda Huff, oficinas `SCIAN 52/54/55/93`, dinámica INEGI CDMX → Alcaldía → Zona (`2023→2026`), join Google Maps sin duplicados y autocanibalización. |
-| Guía de decisión del punto ganador (`#1 Aurrera Eje 1 Nte`) | [Abrir Guía PDF](https://zona-rentable-demo.web.app/comparador/pdf/guia-de-decision.pdf) | Lectura del radio `2 km` centrado en el ganador (`1.44× Equilibrio`, frente a `1.55× Alta` en el centro de Moctezuma), con lectura vial OSM y permanencia INEGI. |
-| Informe territorial integral Bloque 2 (PDF) | [Abrir Informe PDF](https://zona-rentable-demo.web.app/comparador/pdf/informe-territorial.pdf) | Anexo técnico por anillos, pirámide poblacional y tablas censales de la zona ganadora. |
-
-**Ruta sugerida:** [Portal 2 km](https://zona-rentable-demo.web.app/) → [eBook Viabilidad](https://zona-rentable-demo.web.app/pdf/ebook-viabilidad.pdf) → [Comparador Hiperlocal](https://zona-rentable-demo.web.app/comparador/) → [eBook Vocación Multi-Giro](https://zona-rentable-demo.web.app/comparador/pdf/ebook-bloque2.pdf).
+| **Pregunta central** | *"¿Dónde conviene buscar dentro de toda la colonia y qué corredores tienen mejor dinámica?"* | *"Ya tengo 2 a 7 locales o esquinas en cartera: ¿cuál captura más demanda neta y qué giro encaja mejor ahí?"* |
+| **Cliente ideal 1: Emprendedor / Marca** | Barrido de zona en malla de 500 m × 500 m para detectar huecos de oportunidad, reseñas de clientes y vías principales. | Ranking de esquinas concretas (o evaluación *"en vacío"* de tiendas/locales existentes) con cálculo de **autocanibalización** contra sucursales propias. |
+| **Cliente ideal 2: Inmobiliaria / Propietario** | Argumentario visual (**eBook de Viabilidad**) para defender el valor comercial de un corredor o colonia ante prospectos. | Análisis de **Vocación Multi-Giro (20 giros + percentil CDMX)** para identificar qué negocios faltan o están saturados alrededor de un local en renta. |
+| **Escala y resolución** | Malla territorial de **60 celdas (500 m)** sobre radio de **2 km** y lecturas de entorno a 250 m, 500 m y 1,000 m. | Raster hiperlocal de **100 m × 100 m**, **Modelo Gravitacional de Huff** (`β = 2.2`, `λ = 450 m`), cruce vial **OSM + Gravedad INEGI (IDW por AGEB)** y caminata real al Metro. |
 
 ---
 
-## Qué cubre el motor
+## Demo en vivo (Firebase Hosting)
 
-Zona Rentable es un motor local replicable para cualquier colonia y giro comercial dentro de la CDMX.
+Los entregables publicados están separados por bloque para que el cliente recorra el flujo de forma limpia y sin duplicidades:
 
-| Dimensión | Cobertura |
+### Bloque 1 · Exploración Territorial 2 km (Moctezuma)
+
+| Recurso | Enlace en vivo | Qué demuestra |
+|---|---|---|
+| **Portal / Dashboard principal** | [zona-rentable-demo.web.app](https://zona-rentable-demo.web.app/) | Lectura ejecutiva, perfiles de comprador, vialidades destacadas OSM + Gravedad INEGI y criterios de decisión. |
+| **Explorador territorial (60 celdas)** | [dashboard-zonas-candidatas.html](https://zona-rentable-demo.web.app/dashboard-zonas-candidatas.html) | Mapa interactivo con 60 celdas de 500 m, zonas candidatas, anclas OpenStreetMap y capas territoriales. |
+| **eBook Ejecutivo de Viabilidad (8 págs.)** | [pdf/ebook-viabilidad.pdf](https://zona-rentable-demo.web.app/pdf/ebook-viabilidad.pdf) | Documento comercial ilustrado con resumen de zona, Top 4 vialidades con potencial comercial y posicionamiento Bloque 1 vs. Bloque 2. |
+| **Guía de Decisión (3 págs.)** | [pdf/guia-de-decision.pdf](https://zona-rentable-demo.web.app/pdf/guia-de-decision.pdf) | Lectura operativa del punto central (radio 1,000 m), cruce Maps–INEGI, gravedad vial y ruta de cierre. |
+| **Informe Territorial Completo (26 págs.)** | [pdf/informe-territorial.pdf](https://zona-rentable-demo.web.app/pdf/informe-territorial.pdf) | Reporte extenso con desglose demográfico, competencia, anclas y sensibilidad de entorno. |
+
+### Bloque 2 · Comparador Hiperlocal Multi-Sitio + Vocación 20 Giros
+
+| Recurso | Enlace en vivo | Qué demuestra |
+|---|---|---|
+| **Comparador Hiperlocal interactivo** | [comparador/](https://zona-rentable-demo.web.app/comparador/) | Evaluación lado a lado de **7 ubicaciones candidatas + 1 sucursal propia**, mapa Leaflet, matriz de 5 pilares y Top 6 vialidades potenciales. |
+| **eBook Bloque 2 · Vocación de Local (6 págs.)** | [comparador/pdf/ebook-bloque2.pdf](https://zona-rentable-demo.web.app/comparador/pdf/ebook-bloque2.pdf) | Narrativa comercial para locales específicos: por qué gana `#1 F1 (1,-3) Polo flujo`, Top CDMX por giro y diagnóstico de 20 giros complementarios/saturados. |
+| **Ficha Comparativa Ejecutiva (1 pág.)** | [comparador/pdf/comparador-hiperlocal.pdf](https://zona-rentable-demo.web.app/comparador/pdf/comparador-hiperlocal.pdf) | Resumen ejecutivo de una página con ranking completo, captura Huff, gravedad vial y autocanibalización. |
+| **Guía de Decisión · Entorno ganador (3 págs.)** | [comparador/pdf/guia-de-decision.pdf](https://zona-rentable-demo.web.app/comparador/pdf/guia-de-decision.pdf) | Guía hiperlocal anclada en la ubicación ganadora `#1 F1 (1,-3) Polo flujo`. |
+| **Informe Territorial del entorno ganador (25 págs.)** | [comparador/pdf/informe-territorial.pdf](https://zona-rentable-demo.web.app/comparador/pdf/informe-territorial.pdf) | Contexto territorial de apoyo alrededor del punto ganador. |
+
+---
+
+## Cobertura del motor en CDMX
+
+| Dimensión | Cobertura verificada |
 |---|---|
-| Territorio | Todas las `16` alcaldías de la CDMX (`3,318` colonias) |
-| Entrada de ubicación | Colonia, coordenadas (`lat/lng`), enlace de Google Maps o lista de locales candidatos |
-| Entrada de giro | Texto libre: “tienda de conveniencia”, “spa”, “veterinaria”, “cafetería”, etc. |
-| Familias comerciales | `279` familias curadas vinculadas a códigos SCIAN |
-| Radio de análisis | `0.25` a `2.0 km` alrededor del punto |
-| Unidades de análisis | Radios concéntricos, cuadrícula de `500 m`, polígonos AGEB y raster continuo de `100 m` (Bloque 2) |
-| Universo DENUE histórico y actual | `3` cortes oficiales INEGI CDMX (`2023-11`: `475,331`, `2024-11`: `458,228` y `2026-11`: `463,740` registros) con trazabilidad longitudinal a `3` años y control de reclasificación `4621↔461110` |
-| Cruce espacial DENUE ↔ Google Maps | Join bidireccional sin duplicados (`ID / CLEE / ≤35–90 m + similitud de nombre`) para distinguir negocios vigentes, aperturas recientes en Maps y cierres/reemplazos reales |
-| Censo 2020 (INEGI) | `2,433` AGEB con población, conectividad digital, ocupación y vivienda |
-| Anclas OpenStreetMap | `30,558` puntos generadores de flujo en la CDMX ponderados por perfil de giro |
-| Movilidad urbana | `6` franjas horarias por celda (corte SEDATU-BID) |
-| Demanda digital y voz local | Google Trends México (`90` días) + extracción y clasificación de reseñas escritas en Google Maps |
-| Red vial y flujo peatonal OSM | Detección topológica de esquina vs. media cuadra, jerarquía vial, distancia caminando al Metro y modelado de corredores peatonales hacia anclas |
-| Comparación multi-sitio y multi-giro | Modelo empírico multivariable CDMX (`1,841` AGEB), modelo gravitacional de Huff, masa laboral de oficinas, autocanibalización y ecosistema de `20` giros cotidianos (con sensibilidad a paso peatonal OSM) |
+| **Territorio** | Toda la Ciudad de México (CDMX) |
+| **Colonias catalogadas** | `3,318` colonias de CDMX |
+| **Catálogo comercial** | `279` familias comerciales curadas y clasificación SCIAN4 |
+| **Universo DENUE integrado** | `462,732` registros georreferenciados (corte longitudinal `2023 → 2026`) |
+| **Base censal** | `2,433` AGEB de la CDMX (Censo INEGI 2020 + atributos de movilidad por hogar) |
+| **Anclas OpenStreetMap (OSM)** | `30,558` registros en CDMX + red vial (`esquina` vs `media cuadra`, jerarquía y sentidos) |
+| **Movilidad urbana** | `6` bandas horarias origen-destino (SEDATU–BID) + capa vial `M_Gravedad` INEGI interpolada por **IDW** |
+
+---
+
+## Resultados verificados del caso demostrativo (Moctezuma)
+
+### 1. Hallazgos territoriales de Bloque 1 (Radio 2 km y punto de estudio 1 km)
+
+- **Escala de mercado (2 km):** `177,162` habitantes (`3,805` a 250 m; `14,965` a 500 m; `52,487` a 1 km), `10,342` unidades económicas DENUE y `724` anclas OSM (`Estacionamiento 267 · Parque / área verde 181 · Restaurante 72 · Escuela 69`).
+- **Saturación y dinámica comercial (INEGI DENUE 2023 → 2026):** Permanencia a 3 años de **`90.5%`** en la zona de 2 km (frente a `87.4%` en Venustiano Carranza y `89.8%` en CDMX). En el punto central de la Guía (`1,000 m`): saturación de `2.04×` (`Alta`, `1,346` vs `2,739` hab/est en CDMX), `93.3%` de permanencia, `12` aperturas recientes (`+30.0%`), cruce longitudinal **Maps–INEGI** de `39 de 134` confirmados y gravedad vial de `569 (Flujo Libre)` en *Calle Oriente 140 A* (~`819 m` caminando al Metro Moctezuma).
+- **Horarios y fricción en servicio:** Pico horario de **`18:00 – 22:00`** (`27.9%` del movimiento diario; corredor top de `99,043` viajes/día). En auditoría de `109` reseñas locales sobre `26` tiendas, `44` fueron negativas (`40%`), concentradas en *Atención en cajas y trato* (`47` menc.), *Surtido y disponibilidad* (`40` menc.), *Pagos, recargas y terminal* (`24` menc.) y *Precios y cobros* (`22` menc.).
+- **Top 4 vialidades con mayor potencial comercial (eBook Bloque 1):**
+  1. **Avenida Ingeniero Eduardo Molina** (`86/100`, paso rápido / tránsito, grav. `1,954`)
+  2. **Avenida Albañiles** (`85/100`, paso rápido / tránsito, grav. `1,091`)
+  3. **Calzada General Ignacio Zaragoza** (`84/100`, paso rápido / tránsito, grav. `831`)
+  4. **Avenida Oceanía** (`84/100`, paso rápido / tránsito, grav. `2,755`)
+
+### 2. Ranking hiperlocal de Bloque 2 (7 candidatas + 1 sucursal propia)
+
+Sobre **113 fichas conciliadas** de Google Maps + DENUE (`101` en DENUE, `12` solo en Maps, `4` reemplazos identificados) y análisis longitudinal 2023–2026 (`85.4%` permanencia en zona 2 km, `70/82` activos y `+28` aperturas 24–26):
+
+| # | Ubicación evaluada | Score | Benchmark CDMX | Perm. 3a | Captura Huff | Empleos oficina (500 m) | Flujo / Gravedad INEGI | Rivales (250 / 560 m) | AutoCanib. |
+|---:|---|---:|---|---:|---|---:|---|---:|---:|
+| **1** | **F1 (1,-3) Polo flujo** | **74.8** | Top 17% (`~5.6` vs `6`) · Viable | `95.9%` | `950` hab (`0.54%`) | `269` (`4,960` tot.) | `40%` peat. / Grav. `316` (*Estancia / compra calmada*) · `393 m` a *Blvd. Puerto Aéreo* · `75,485` lleg./día | `1 / 10` (mín `143 m`) | `0.2%` |
+| **2** | **Aurrera Eje 1 Nte (en vacío)** | **73.8** | Top 22% (`~5.0` vs `2`) · Alta viabilidad | `91.6%` | `1,303` hab (`0.59%`) | `469` (`3,038` tot.) | `54%` peat. / Grav. `569` (*Estancia / compra calmada*) · `16,963` lleg./día | `1 / 9` (mín `137 m`) | `0.9%` |
+| **3** | **Z2 (-2,3) 1 oferta** | **66.8** | Top 43% (`~3.6` vs `3`) · Viable | `82.9%` | `2,783` hab (`1.15%`) | `387` (`2,563` tot.) | `0%` peat. · `1,106 m` Metro · `6,922` lleg./día | `0 / 3` (mín `332 m`) | `0.1%` |
+| **4** | **Z1 (-1,2) Vacío** | **62.6** | Top 68% (`~2.2` vs `2`) · Demanda débil | `84.9%` | `2,343` hab (`0.97%`) | `18` (`1,519` tot.) | `32%` peat. / Grav. `289` (*Paso rápido / tránsito*) · `21,998` lleg./día | `0 / 3` (mín `379 m`) | `0.3%` |
+| **5** | **Neto Moctezuma (en vacío)** | **56.5** | Top 39% (`~3.9` vs `7`) · Zona saturada | `87.5%` | `802` hab (`0.39%`) | `290` (`5,652` tot.) | `73%` peat. / Grav. `2,755` (*Paso rápido / tránsito*) · `18,625` lleg./día | `2 / 19` (mín `124 m`) | `0.2%` |
+| **6** | **OXXO Iztaccíhuatl (en vacío)** | **56.5** | Top 29% (`~4.5` vs `9`) · Zona saturada | `90.2%` | `935` hab (`0.44%`) | `184` (`3,323` tot.) | `52%` peat. / Grav. `621` (*Estancia / compra calmada*) · `17,372` lleg./día | `4 / 12` (mín `50 m`) | `2.9%` |
+| **7** | **Celda 0,2 (#1 malla)** | **51.7** | Top 64% (`~2.4` vs `3`) · Demanda débil | `86.6%` | `1,198` hab (`0.52%`) | `37` (`3,059` tot.) | `43%` peat. / Grav. `446` (*Paso rápido / tránsito*) · `43,897` lleg./día | `2 / 9` (mín `159 m`) | `0.2%` |
+
+### 3. Top 6 vialidades potenciales (OSM + Gravedad INEGI, Bloque 2)
+
+1. **Avenida Ingeniero Eduardo Molina** (`86.4` · `99.6%` peat. · *Paso rápido / tránsito* · Grav. `1,954.4` Flujo Estable, Dos sentidos · pico `18:00–22:00`)
+2. **Francisco del Paso y Troncoso** (`86.3` · `99.4%` peat. · *Paso rápido / tránsito* · Grav. `2,500.0` Flujo Estable, Dos sentidos)
+3. **Avenida Oceanía** (`85.3` · `98.8%` peat. · *Paso rápido / tránsito* · Grav. `2,755.0` Flujo Estable, Dos sentidos)
+4. **Avenida Albañiles** (`85.0` · `99.4%` peat. · *Paso rápido / tránsito* · Grav. `1,090.6` Flujo Estable, Dos sentidos)
+5. **Avenida Morelos** (`84.8` · `98.0%` peat. · *Paso rápido / tránsito* · Grav. `2,500.0` Flujo Estable, Un sentido)
+6. **Calzada General Ignacio Zaragoza** (`84.3` · `99.3%` peat. · *Paso rápido / tránsito* · Grav. `830.6` Flujo Libre, Dos sentidos)
+
+### 4. Vocación multi-giro del punto ganador (`#1 F1 Polo flujo`)
+
+- **Giros con oportunidad complementaria (faltantes / baja saturación):** *Academias de idiomas y capacitación* (`62/100`, `0/0.7`, Top `24%` CDMX, `51%` perm. 3a), *Consultorios médicos y dentales* (`35/100`, `17/15.9`, Top `31%` CDMX, `77%` perm. 3a), *Reparación de celulares y cómputo* (`34/100`, `2/2.7`, Top `37%` CDMX, `60%` perm. 3a), *Estacionamientos y pensiones* (`34/100`, `4/3.1`, Top `14%` CDMX, `76%` perm. 3a).
+- **Giros saturados en el entorno inmediato:** *Venta de celulares y accesorios* (`9.2×`, `35` vs `~3.8`), *Guarderías y estancias infantiles* (`3.4×`, `2` vs `~0.6`), *Talleres mecánicos y servicio automotriz* (`2.5×`, `33` vs `~13.1`), *Comida preparada y cafeterías* (`2.2×`, `184` vs `~84.4`).
+
+---
+
+## Metodología y sustento técnico-académico
+
+| Componente del motor | Qué resuelve en el análisis | Sustento metodológico y fuentes |
+|---|---|---|
+| **Modelo Gravitacional de Huff** (`β = 2.2`, `λ = 450 m`) | Estima captura neta de demanda y autocanibalización entre tienda nueva y red propia sin asumir radios cerrados artificiales. | Huff, D. L. (1963/1964), *A Probabilistic Analysis of Shopping Center Trade Areas*; raster continuo `100 m × 100 m` calibrado por formato. |
+| **Gravedad Vial INEGI + IDW AGEB + Red OSM** | Distingue calles de *paso rápido / tránsito* frente a calles de *estancia / compra calmada*, posición (*esquina* vs *media cuadra*) y accesibilidad al Metro. | Capa vial INEGI (`M_Gravedad`, `Magnitud`, `SENTIDO`), interpolación espacial **Inverse Distance Weighting (IDW)** desde centroides AGEB (Censo INEGI 2020: hogares sin auto, etc.) y topología vial OpenStreetMap. |
+| **Aglomeración, Anclas y Movilidad Horaria** | Evalúa población flotante diurna (`SCIAN 52/54/55/93`), llegadas vs. salidas y compatibilidad de anclas por giro. | Teoría del Lugar Central (Christaller, 1933), diferenciación espacial y anclas (Hotelling, 1929; Reilly, 1931), DENUE + `30,558` anclas OSM + matrices SEDATU–BID (`6` franjas). |
+| **Dinámica Longitudinal y Confianza Estadística** | Mide permanencia real de negocios en el tiempo, apertura reciente, reemplazos en sitio y estabilidad del muestreo. | Cruce espacial longitudinal **INEGI DENUE 2023 → 2026** + **Google Maps** (conciliación georreferenciada) e **Intervalo de Confianza de Wilson (1927)** para proporciones. |
+
+---
+
+## Estructura de este repositorio
+
+- [`PORTAFOLIO_COMPARATIVA_METODOS.md`](PORTAFOLIO_COMPARATIVA_METODOS.md) — Tabla comparativa detallada entre Bloque 1 y Bloque 2 con métricas exactas por candidata.
+- `demo_local/` — Paquete portable del **Bloque 1 (Moctezuma 2 km)**: [`DASHBOARD_ELEGIR.html`](demo_local/DASHBOARD_ELEGIR.html), [`EBOOK_VIABILIDAD_moctezuma.pdf`](demo_local/EBOOK_VIABILIDAD_moctezuma.pdf), explorador de 60 celdas y Guía de Decisión.
+- `demo_comparador/` — Paquete portable del **Bloque 2 (Comparador Hiperlocal)**: [`COMPARADOR_HIPERLOCAL.html`](demo_comparador/COMPARADOR_HIPERLOCAL.html), [`EBOOK_BLOQUE2.pdf`](demo_comparador/EBOOK_BLOQUE2.pdf), [`COMPARADOR_HIPERLOCAL.pdf`](demo_comparador/COMPARADOR_HIPERLOCAL.pdf), [`GUIA_DE_DECISION.pdf`](demo_comparador/GUIA_DE_DECISION.pdf), [`00_comparador_locales_y_radios.kmz`](demo_comparador/00_comparador_locales_y_radios.kmz), [`comparacion_hiperlocal.xlsx`](demo_comparador/comparacion_hiperlocal.xlsx) y [`VOCACION_MULTIGIRO.json`](demo_comparador/VOCACION_MULTIGIRO.json).
 
 > [!NOTE]
-> **Alcance demostrativo:** El motor resuelve `279` familias comerciales en CDMX; el caso auditado y validado extremo a extremo en esta vitrina corresponde a **tienda de conveniencia en Moctezuma (corte `2026-12-09`)**.
-
----
-
-## Bloque 1: Caso Moctezuma (2 km)
-
-### Resultados principales
-
-| Indicador | Resultado (`2 km`, corte `2026-12-09`) |
-|---|---|
-| Fichas únicas levantadas (Google Maps en `2 km`) | `134` |
-| Reseñas locales escritas analizadas | `109` reseñas en `26` tiendas (`44` negativas = `40%`) |
-| Principales fricciones en reseñas vecinas | Atención en cajas (`47`), surtido (`40`), pagos/terminal (`24`), precios (`22`) |
-| Google Trends México (`90` días) | `OXXO` (`58`, alza), `Bodega Aurrera` (`26`, alza), `cerveza` (`26`, estable), `Tiendas 3B` (`3`, baja) |
-| Celdas de la malla (`500 m × 500 m`) | `60` totales (`52` con población publicable) |
-| Zonas destacadas por baja oferta directa | `2` microzonas (`~8,215` habitantes estimados en conjunto) |
-| Saturación relativa frente a CDMX | `1.55×` (**Alta** — `1,772` hab/est en centro Moctezuma vs. `2,739` promedio CDMX) · `1.44×` (**Equilibrio** en pin de Guía) |
-| Permanencia histórica INEGI (`2023–2026`, `2 km`) | `90.5%` de permanencia a 3 años (`+19.0%` variación neta) vs. `87.4%` en Venustiano Carranza y `89.8%` en CDMX |
-| Escalas de referencia del Bloque 1 | `80.8` score negocio líder (*Oxxo, Av. Emilio Carranza*) · `68.7` índice AGEB · `77.75` prioridad en cuadrícula (`Celda 0,2`) |
-| Población estimada a `2 km` | `177,162` habitantes |
-| Unidades DENUE a `2 km` | `10,342` |
-| Anclas OSM a `2 km` (sin estacionamientos) | `724` |
-
-### Lectura por radio (Centro Moctezuma · `19.42779, -99.10364`)
-
-| Radio | Población estimada | Unidades DENUE | Anclas OSM |
-|---|---:|---:|---:|
-| `250 m` | `3,805` | `190` | `14` |
-| `500 m` | `14,965` | `777` | `46` |
-| `1,000 m` | `52,487` | `2,742` | `158` |
-| `2,000 m` | `177,162` | `10,342` | `724` |
-
----
-
-## Bloque 2: Comparador hiperlocal, dinámica longitudinal y vocación multi-giro
-
-Al evaluar **7 ubicaciones específicas** (`4` esquinas candidatas y `3` tiendas existentes evaluadas *"en vacío"* excluyendo su propia fachada `< 35 m`) frente a **1 sucursal propia centro** (`19.42779, -99.10364`), **492 competidores conciliados** (DENUE + `184` fichas Google Maps), la **red peatonal real de OpenStreetMap (OSM)**, el **modelo empírico multivariable calibrado con `1,841` AGEB reales de la CDMX** (`R² = 0.545` en conveniencia `SCIAN 4621`) y la **permanencia histórica oficial INEGI DENUE a 3 años (`2023-11 → 2026-11`)**, **`Aurrera Eje 1 Nte (en vacio)`** lidera con **`74.6/100`** (`Alta viabilidad · +22.5 pts vs. #7`), ubicándose en el **Top 22% de CDMX** (`P78`, capacidad estimada `~5.0` tiendas en `500 m` frente a `2` vigentes y **`91.6%` de permanencia a 3 años** en su microzona), sobre avenida principal (*Av. Norte 17 × Ote. 140 A*, **`69%` corredor peatonal**, `469` empleos de oficina). **`F1 (1,-3)`** queda **#2 (`71.1`, `95.9%` perm. 3a)**, **`Z2 (-2,3)`** baja al **#3 (`66.6`, `82.9%` perm. 3a)** por ubicarse a media cuadra residencial (`0%` corredor, `1,106 m` al Metro) y **`Celda 0,2` (#1 de la malla)** cae al **#7 (`52.1`, `Demanda débil en CDMX`)**.
-
-### Dinámica real de supervivencia y rotación (`INEGI DENUE 2023-11 → 2026-11` + Join Google Maps)
-
-| Escala territorial (`SCIAN 4621` / equivalencia) | Unidades `2023` → `2026` | Permanencia `3` años (`activos / base 2023`) | Bajas del padrón | Cambio de giro | Aperturas recientes (`2024–2026`) |
-|---|---:|---:|---:|---:|---:|
-| **CDMX (`16` alcaldías)** | `3,496` → `3,380` (`-3.3%` neto) | **`89.8%`** (`3,140 / 3,496`) | `7.6%` (`266`) | `2.6%` (`90`) | `+800` |
-| **Venustiano Carranza (`017`)** | `198` → `217` (`+9.6%` neto) | **`87.4%`** (`173 / 198`) | `8.1%` (`16`) | `4.5%` (`9`) | `+69` |
-| **Área de estudio Moctezuma (`2 km` centro)** | `84` → `100` (`+19.0%` neto) | **`90.5%`** (`76 / 84`) | `6.0%` (`5`) | `3.6%` (`3`) | `+26` |
-| **Entorno del comparador (`2 km` multipunto)** | `82` → `94` (`+14.6%` neto) | **`85.4%`** (`70 / 82`) | `11.0%` (`9`) | `3.7%` (`3`) | `+28` |
-
-- **Join espacial sin duplicados (`DENUE ↔ Google Maps`, `174` fichas deduplicadas):** en centro Moctezuma (`2 km`) se concilian **`131/174` (`75.3%`)** en registro oficial DENUE (`99` mismo giro/abarrotes + `32` otro giro), **`15` (`8.6%`)** aparecen solo en Google Maps (aperturas recientes o sin alta DENUE), `50` existen solo en DENUE (`universo único: 115`) y se documentan **`3` reemplazos físicos en `≤ 35 m`** (como *7 Eleven Marruecos* → comida en `8.2 m`).
-
-| # | Ubicación | Calle y posición OSM | Score híbrido (`vs. #7`) | Dictamen / Respaldo CDMX (`500 m`) | Perm. `3a` | Huff neto (hab) | Paso OSM / Metro | Canib. propia | Oficinas / Rivales `250/560` |
-|---:|---|---|---:|---|---:|---:|---|---:|---:|
-| 1 | **`Aurrera Eje 1 Nte (en vacio)`** (`19.43304, -99.10421`) | *Av. Norte 17 × Ote. 140 A* (Esquina av. principal) | **74.6** (`+22.5 pts`) | **Alta viabilidad** · `Top 22% CDMX` · `~5.0` vs `2` | **`91.6%`** | `1,649` (`0.75%`) | `69%` / `675 m` | `1.2%` | `469` · `1 / 9` (`137 m`) |
-| 2 | `F1 (1,-3) Polo flujo` (`19.41650, -99.09649`) | *Av. Fco. Morazán × Calle 5* (Esquina av. principal) | **71.1** (`+19.0 pts`) | `Viable · Comp. media` · `Top 17% CDMX` · `~5.6` vs `6` | **`95.9%`** | `959` (`0.54%`) | `40%` / `393 m` | `0.2%` | `269` · `3 / 12` (`143 m`) |
-| 3 | `Z2 (-2,3) 1 oferta` (`19.44360, -99.11080`) | *Calle Sericulturas* (Media cuadra residencial) | **66.6** (`+14.5 pts`) | `Viable · Comp. media` · `Top 43% CDMX` · `~3.6` vs `3` | **`82.9%`** | `3,229` (`1.33%`) | `0%` / `1,106 m` | `0.2%` | `387` · `0 / 3` (`332 m`) |
-| 4 | `Z1 (-1,2) Vacio` (`19.43909, -99.10603`) | *Andador peatonal* (Esquina calle vecinal) | **60.6** (`+8.5 pts`) | `Demanda débil CDMX` · `Top 68% CDMX` · `~2.2` vs `2` | **`84.9%`** | `2,905` (`1.2%`) | `30%` / `663 m` | `0.4%` | `18` · `0 / 3` (`379 m`) |
-| 5 | `OXXO Iztaccihuatl (en vacio)` (`19.42951, -99.10415`) | *Av. Iztaccíhuatl × M. Jacintez* (Esquina av. sec.) | **57.7** (`+5.6 pts`) | `Demanda alta · Saturada` · `Top 29% CDMX` · `~4.5` vs `9` | **`90.2%`** | `1,182` (`0.56%`) | `70%` / `648 m` | `3.6%` | `184` · `4 / 12` (`50 m`) |
-| 6 | `Neto Moctezuma (en vacio)` (`19.43688, -99.09599`) | *Calle Nte. 33 × Ote. 158* (Esquina calle vecinal) | **53.7** (`+1.6 pts`) | `Demanda alta · Saturada` · `Top 39% CDMX` · `~3.9` vs `7` | **`87.5%`** | `994` (`0.48%`) | `73%` / `662 m` | `0.3%` | `290` · `2 / 19` (`124 m`) |
-| 7 | `Celda 0,2 (#1 malla)` (`19.43909, -99.10127`) | *Calle Corea* (Media cuadra residencial) | **52.1** (base) | `Demanda débil CDMX` · `Top 64% CDMX` · `~2.4` vs `3` | **`86.6%`** | `1,581` (`0.69%`) | `40%` / `558 m` | `0.3%` | `37` · `2 / 9` (`159 m`) |
-
-Además, el **eBook del Bloque 2** evalúa en esa esquina ganadora el **ecosistema de `20` giros cotidianos de barrio** combinando el modelo empírico CDMX (`1,841` AGEB) con la permanencia histórica de cada giro (`2023→2026`):
-- **Giro evaluado en esa esquina:** `Tiendas de conveniencia y minisúpers` (**`P78 CDMX`**, `2` locales en `500 m` frente a `~4.7` sostenibles en CDMX = baja competencia local; sitio `#1` en el comparador con **`74.6/100`** y `91.6%` de permanencia a `3` años).
-- **Servicios complementarios con mayor escasez alrededor (oportunidad para corredores en locales contiguos):** `Venta de celulares y accesorios` (**`77/100`**, `Top 16% CDMX`, `71%` perm. 3a, `1` local vs. `~4.3` sostenibles), `Comida preparada y cafeterías` (**`67/100`**, `Top 17% CDMX`, `74%` perm. 3a, `47` vs. `~100.4`), `Laboratorios y análisis clínicos` (**`67/100`**, `Top 25% CDMX`, `74%` perm. 3a, `0` vs. `~1.0`) y `Papelerías, copias y paquetería` (**`62/100`**, `Top 16% CDMX`, `71%` perm. 3a, `16` vs. `~24.7`).
-- **Giros con mayor saturación en esa calle:** `Talleres mecánicos y servicio automotriz` (`2.7×` saturación, `46` locales vs. `~17.1` sostenibles) y `Lavanderías y tintorerías` (`1.6×`, `13` vs. `~8.1`).
-
-La ficha comparativa metodológica completa está en [PORTAFOLIO_COMPARATIVA_METODOS.md](PORTAFOLIO_COMPARATIVA_METODOS.md).
-
----
-
-## Cómo funciona
-
-```text
-Giro + ubicación + radio  (o lista de esquinas candidatas + sucursales propias + características del local)
-  ↓
-Resolución de giro a familia comercial SCIAN + perfil hiperlocal
-  ↓
-Levantamiento Google Maps (fichas + reseñas locales) + Google Trends México (90 días)
-  ↓
-Cruce con DENUE (estratos y oficinas), Censo 2020 (AGEB + raster 100 m), red vial y corredores OSM, y movilidad SEDATU-BID
-  ↓
-Bloque 1: Malla 500 m (densidad, flujo y huecos)  |  Bloque 2: Huff neto + OSM peatonales + autocanibalización + 20 giros
-  ↓
-Dashboards HTML interactivos (Leaflet/OSM) + eBooks ejecutivos (PDF) + Guías + Excel + KMZ
-  ↓
-ENTREGAS_CLIENTE / PARA_ENTREGAR  →  Firebase Hosting (selección pública curada)
-```
-
----
-
-## Estado y alcance
-
-- **Repositorio y demos en línea:** sincronizados tras la limpieza documental y la publicación del [eBook Bloque 2](https://zona-rentable-demo.web.app/comparador/pdf/ebook-bloque2.pdf); para inspección local sin conexión puedes usar [`demo_local/`](demo_local/) (Bloque 1) o [`demo_comparador/`](demo_comparador/) (Bloque 2, incluye `.xlsx` y `.kmz`).
-- **Responsabilidad comercial:** herramienta de apoyo basada en datos reales de la zona para disminuir la incertidumbre antes de rentar o abrir; no sustituye el recorrido presencial del local (visibilidad, cruces peatonales y permiso comercial del predio) ni la decisión financiera final.
+> Este estudio es una herramienta de análisis territorial basada en datos públicos y modelado espacial que disminuye la incertidumbre comercial y orienta la toma de decisiones de ubicación o comercialización inmobiliaria; apoya el criterio de inversión o renta, sin sustituir la debida diligencia técnica, legal ni financiera de cada contrato o proyecto.
