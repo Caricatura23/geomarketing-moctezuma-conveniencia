@@ -23,7 +23,7 @@
 
 ## Demo en vivo (Firebase Hosting)
 
-Todos los tableros HTML y documentos PDF incluyen **simbología cartográfica y leyendas consolidadas**, cobertura vial en los **9 cuadrantes del radio de 2 km** y el desglose estadístico **Situación Territorial vs. Caso Comercial**:
+Todos los tableros HTML comparten una **barra de navegación unificada en 4 pasos** (`1. Resumen del Caso` → `2. Radar CDMX` → `3. Explorar Zona 2 km` → `4. Comparar 7 Locales`), **ficha de escala y transparencia** (*orientación basada en datos observados; no garantiza demanda ni ventas*), **simbología cartográfica consolidada** y el desglose estadístico **Situación Territorial vs. Caso Comercial**:
 
 ### Bloque 1 · Exploración Territorial 2 km (Moctezuma)
 
