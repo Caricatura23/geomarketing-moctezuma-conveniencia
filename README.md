@@ -139,3 +139,4 @@ Sobre **`113` fichas conciliadas** de Google Maps + DENUE (`453` competidores en
 
 > [!NOTE]
 > Este estudio es una herramienta de análisis territorial y estadístico basada en datos censales públicos, macrodatos de movilidad y modelado espacial que disminuye la incertidumbre comercial y orienta decisiones de ubicación, rutas o comercialización inmobiliaria; apoya el criterio técnico de inversión o renta, sin sustituir la debida diligencia legal, normativa ni financiera de cada contrato o proyecto.
+> 
